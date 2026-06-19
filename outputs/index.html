@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat Charm Blind Box</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://loremflickr.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="Player status">
+      <div>
+        <p class="eyebrow">Cat Keychain Series 03</p>
+        <h1>Charm Paws Blind Box</h1>
+      </div>
+      <div class="player-bar" aria-label="Player account">
+        <div class="account-panel">
+          <label for="accountSelect">Player</label>
+          <div class="account-row">
+            <select id="accountSelect"></select>
+            <button class="ghost-btn small-btn" id="deleteAccountBtn" type="button">Delete</button>
+          </div>
+          <div class="account-row">
+            <input id="accountNameInput" type="text" maxlength="18" placeholder="New player name">
+            <button class="secondary-btn small-btn" id="createAccountBtn" type="button">Add</button>
+          </div>
+        </div>
+        <div class="wallet">
+          <span class="wallet-label">Coins</span>
+          <strong id="coinCount">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="pack-section" aria-label="Choose a pack">
+      <div class="section-heading">
+        <h2>Packs</h2>
+        <p id="packSummary">Pick a pack before you open.</p>
+      </div>
+      <div class="pack-grid" id="packGrid"></div>
+    </section>
+
+    <section class="hero-grid">
+      <section class="machine-panel" aria-label="Blind box opener">
+        <div class="box-stage" id="boxStage">
+          <div class="sparkle s1"></div>
+          <div class="sparkle s2"></div>
+          <div class="sparkle s3"></div>
+          <button class="blind-box" id="openBoxBtn" type="button">
+            <span class="box-lid"></span>
+            <span class="box-back"></span>
+            <span class="box-face">
+              <span class="box-logo">?</span>
+              <span class="box-name">Open</span>
+            </span>
+          </button>
+        </div>
+        <div class="action-row">
+          <button class="primary-btn" id="buyBoxBtn" type="button">Open box - 100</button>
+          <button class="ghost-btn" id="resetBtn" type="button" title="Reset saved pulls">Reset</button>
+        </div>
+        <p class="status-line" id="statusLine" aria-live="polite">Tap the blind box to reveal 3 real cat photo keychains.</p>
+      </section>
+
+      <section class="result-panel" aria-label="Latest pull">
+        <div class="empty-result" id="emptyResult">
+          <span class="ring"></span>
+          <p>Your newest box appears here.</p>
+        </div>
+        <article class="charm-card hidden" id="resultCard">
+          <div class="keyring"></div>
+          <div class="bundle-grid" id="resultBundle"></div>
+          <div class="charm-info">
+            <div>
+              <h2 id="resultName">Box Opened</h2>
+              <p id="resultTheme">3 charms revealed</p>
+            </div>
+            <span class="rarity-pill" id="resultRarity">Bundle</span>
+          </div>
+          <p class="pull-note" id="pullNote"></p>
+        </article>
+      </section>
+    </section>
+
+    <section class="reward-grid">
+      <section class="tool-panel" aria-label="Daily reward">
+        <div class="panel-heading">
+          <h2>Daily Reward</h2>
+          <span id="dailyBadge">Ready</span>
+        </div>
+        <div class="reward-visual">
+          <span>+300</span>
+        </div>
+        <button class="secondary-btn" id="dailyBtn" type="button">Claim reward</button>
+      </section>
+
+      <section class="tool-panel spin-panel" aria-label="Lucky spin">
+        <div class="panel-heading">
+          <h2>Lucky Spin</h2>
+          <span id="spinBadge">Ready</span>
+        </div>
+        <div class="wheel-wrap">
+          <div class="pointer"></div>
+          <div class="wheel" id="wheel">
+            <span style="--i:0">+400</span>
+            <span style="--i:1">+550</span>
+            <span style="--i:2">Box</span>
+            <span style="--i:3">+700</span>
+            <span style="--i:4">+900</span>
+            <span style="--i:5">Rare+</span>
+          </div>
+        </div>
+        <button class="secondary-btn" id="spinBtn" type="button">Spin</button>
+      </section>
+    </section>
+
+    <section class="collection-section">
+      <div class="section-heading">
+        <h2>Collection</h2>
+        <p id="collectionProgress">0 / 45 charms found</p>
+      </div>
+      <div class="rarity-strip" aria-label="Rarity odds">
+        <span><b>Common</b> 58%</span>
+        <span><b>Uncommon</b> 26%</span>
+        <span><b>Rare</b> 10%</span>
+        <span><b>Epic</b> 5%</span>
+        <span><b>Legendary</b> 1%</span>
+      </div>
+      <div class="collection-grid" id="collectionGrid"></div>
+    </section>
+  </main>
+
+  <div class="cat-modal hidden" id="catModal" role="dialog" aria-modal="true" aria-labelledby="catModalName">
+    <article class="cat-modal-card">
+      <button class="modal-close" id="catModalClose" type="button" aria-label="Close cat introduction">X</button>
+      <div class="cat-modal-photo">
+        <img id="catModalImage" alt="">
+      </div>
+      <div class="cat-modal-copy">
+        <p class="eyebrow" id="catModalPack"></p>
+        <h2 id="catModalName"></h2>
+        <span class="rarity-pill" id="catModalRarity"></span>
+        <p id="catModalIntro"></p>
+        <p class="cat-modal-owned" id="catModalOwned"></p>
+      </div>
+    </article>
+  </div>
+
+  <template id="collectionTemplate">
+    <article class="mini-charm">
+      <div class="mini-ring"></div>
+      <img alt="">
+      <div>
+        <h3></h3>
+        <p></p>
+      </div>
+      <span></span>
+      <button class="sell-btn" type="button"></button>
+    </article>
+  </template>
+
+  <script src="game.js?v=accounts3"></script>
+</body>
+</html>
